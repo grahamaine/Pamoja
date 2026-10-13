@@ -20,6 +20,7 @@ export function JobFlow() {
   const [providerAddr, setProviderAddr] = useState('')
   const [amount, setAmount] = useState('25')
   const [hours, setHours] = useState('24')
+  const [phones, setPhones] = useState<Record<string, string>>({})
   const [codes, setCodes] = useState<Record<string, string>>({})
 
   const refresh = useCallback(async () => {
@@ -101,6 +102,12 @@ export function JobFlow() {
                 <header><strong>{j.amount} USDC</strong><span className={`chip chip-${j.status}`}>{STATUS_LABEL[j.status]}</span></header>
                 <p className="who">Provider {j.provider.toBase58().slice(0, 6)}…</p>
                 {j.status === 'funded' && code && <p className="code">Confirmation code: <b>{code}</b><small>Give it to the provider only when the service is done.</small></p>}
+                {j.status === 'funded' && code && (
+                  <form className="actions" onSubmit={(e) => { e.preventDefault(); run(k, () => escrow.textCode(j, (phones[k] ?? '').replace(/[\s-]/g, '')), 'Code sent by SMS.') }}>
+                    <input type="tel" placeholder="+256700000000" value={phones[k] ?? ''} onChange={(e) => setPhones({ ...phones, [k]: e.target.value })} required />
+                    <button className="btn btn-ghost" disabled={!!busy}>Text me the code</button>
+                  </form>
+                )}
                 <div className="actions">
                   {j.status === 'created' && <>
                     <button className="btn btn-primary" disabled={!!busy} onClick={() => run(k, () => escrow.fund(j), 'Deposit locked in escrow.')}>Deposit {j.amount} USDC</button>

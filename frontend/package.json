@@ -20,7 +20,8 @@
     "@web3icons/react": "^4.1.24",
     "buffer": "^6.0.3",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "tweetnacl": "^1.0.3"
   },
   "devDependencies": {
     "@types/node": "^24.13.3",

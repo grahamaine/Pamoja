@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { AnchorProvider, BN, Program } from '@anchor-lang/core'
-import { useAnchorWallet, useConnection } from '@solana/wallet-adapter-react'
+import { useAnchorWallet, useConnection, useWallet } from '@solana/wallet-adapter-react'
 import { Keypair, PublicKey, SystemProgram, Transaction } from '@solana/web3.js'
 import {
   MINT_SIZE, TOKEN_PROGRAM_ID, createAssociatedTokenAccountIdempotentInstruction,
@@ -37,6 +37,7 @@ async function sha256(text: string): Promise<number[]> {
 export function useEscrow() {
   const { connection } = useConnection()
   const wallet = useAnchorWallet()
+  const { signMessage } = useWallet()
 
   return useMemo(() => {
     if (!wallet) return null
@@ -143,6 +144,21 @@ export function useEscrow() {
         customerToken: getAssociatedTokenAddressSync(j.mint, me),
       } as never).rpc()
 
-    return { me, listJobs, getDemoTokens, demoBalance, createJob, fund, release, cancel, refund }
-  }, [connection, wallet])
+    /** Asks the server to text the job's confirmation code to the customer's phone. */
+    const textCode = async (j: JobView, phone: string) => {
+      const code = loadCode(j.pubkey.toBase58())
+      if (!code) throw new Error('This browser does not have the code for this job.')
+      if (!signMessage) throw new Error('This wallet cannot sign messages, so it cannot request an SMS.')
+      const ts = Math.floor(Date.now() / 1000)
+      const sig = await signMessage(enc.encode(`pamoja-sms:${j.pubkey.toBase58()}:${ts}`))
+      const res = await fetch('/api/send-code', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ job: j.pubkey.toBase58(), phone, code, ts, signature: btoa(String.fromCharCode(...sig)) }),
+      })
+      const data = await res.json().catch(() => ({ error: 'Unexpected server response.' }))
+      if (!res.ok) throw new Error(data.error ?? 'Could not send SMS.')
+    }
+
+    return { me, textCode, listJobs, getDemoTokens, demoBalance, createJob, fund, release, cancel, refund }
+  }, [connection, wallet, signMessage])
 }
