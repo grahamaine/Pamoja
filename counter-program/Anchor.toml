@@ -5,6 +5,9 @@ package_manager = "npm"
 resolution = true
 skip-lint = false
 
+[programs.localnet]
+counter_program = "5ir5g7y8x3ENmgntpfY1nLBDxnvAJYUXZxLzMfh4kx6N"
+
 [programs.devnet]
 counter_program = "5ir5g7y8x3ENmgntpfY1nLBDxnvAJYUXZxLzMfh4kx6N"
 

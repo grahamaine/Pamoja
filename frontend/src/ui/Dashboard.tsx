@@ -25,8 +25,8 @@ function levelFor(completed: number) {
   return { current: LEVELS[idx], next, progress: next ? (completed - LEVELS[idx].from) / (next.from - LEVELS[idx].from) : 1 }
 }
 
-const EMBED = `<a href="https://omukwano.app/pay/YOUR-BUSINESS"
-   class="omukwano-pay">Pay with Omukwano</a>`
+const EMBED = `<a href="https://pamoja.app/pay/YOUR-BUSINESS"
+   class="pamoja-pay">Pay with Pamoja</a>`
 
 export function Dashboard() {
   const completed = DEMO_JOBS.filter((j) => j.status === 'Released').length
@@ -43,7 +43,7 @@ export function Dashboard() {
 
   return (
     <div className="dash">
-      <p className="demo-note">Demo data. This panel will read real jobs from the escrow program once it is deployed.</p>
+      <p className="demo-note">Sample data for illustration. Your real jobs are under "Try it on devnet" below.</p>
 
       <div className="dash-stats">
         {stats.map((s) => (
@@ -81,7 +81,7 @@ export function Dashboard() {
             <div className="bar"><i style={{ width: `${Math.round(progress * 100)}%` }} /></div>
           </div>
           <div className="card">
-            <h3>“Pay with Omukwano” button</h3>
+            <h3>“Pay with Pamoja” button</h3>
             <p>Paste this on your website or share the link on WhatsApp.</p>
             <pre>{EMBED}</pre>
           </div>

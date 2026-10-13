@@ -1,0 +1,11 @@
+.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #020310; transition: opacity .7s ease, visibility .7s; }
+.splash-out { opacity: 0; visibility: hidden; }
+.splash-glow { position: absolute; width: min(90vw, 700px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(34,211,238,.28), rgba(139,92,246,.22) 45%, transparent 70%); filter: blur(30px); animation: glow 2.4s ease-in-out infinite alternate; }
+.splash-logo { position: relative; width: min(70vw, 420px); height: auto; animation: pop 1s cubic-bezier(.2,.9,.3,1.2) both; }
+.splash-bar { position: absolute; bottom: 12vh; width: min(50vw, 220px); height: 3px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
+.splash-bar i { display: block; height: 100%; width: 100%; transform-origin: left; background: linear-gradient(90deg, #22d3ee, #8b5cf6); animation: load 2.1s ease-out both; }
+@keyframes pop { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: scale(1); } }
+@keyframes glow { from { opacity: .6; transform: scale(.95); } to { opacity: 1; transform: scale(1.05); } }
+@keyframes load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .splash-logo, .splash-glow, .splash-bar i { animation: none; } }

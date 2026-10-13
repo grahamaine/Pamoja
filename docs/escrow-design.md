@@ -1,4 +1,4 @@
-# Omukwano escrow: build spec
+# Pamoja escrow: build spec
 
 A `Job` is one service booking. Money moves only through the program.
 

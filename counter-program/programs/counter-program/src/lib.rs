@@ -31,6 +31,22 @@ pub mod counter_program {
         create_job::handler(ctx, job_id, provider, mint, amount, code_hash, deadline)
     }
 
+    pub fn fund_job(ctx: Context<FundJob>) -> Result<()> {
+        fund_job::handler(ctx)
+    }
+
+    pub fn release(ctx: Context<Release>, code: String) -> Result<()> {
+        release::handler(ctx, code)
+    }
+
+    pub fn cancel(ctx: Context<Cancel>) -> Result<()> {
+        cancel::handler(ctx)
+    }
+
+    pub fn refund(ctx: Context<Refund>) -> Result<()> {
+        refund::handler(ctx)
+    }
+
     // TODO (you): uncomment once increment.rs is finished.
     // pub fn increment(ctx: Context<Increment>) -> Result<()> {
     //     increment::handler(ctx)

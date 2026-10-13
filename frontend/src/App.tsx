@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useState } from 'react'
 import { WalletMultiButton } from '@solana/wallet-adapter-react-ui'
-import { useCounterProgram } from './useCounter'
 import { ChainMarquee } from './ui/ChainMarquee'
 import { Dashboard } from './ui/Dashboard'
+import { JobFlow } from './ui/JobFlow'
+import { Splash } from './ui/Splash'
 import logo from './assets/logo-mark.png'
 import './App.css'
 
@@ -20,43 +20,17 @@ const FEATURES = [
 ]
 
 function App() {
-  const ctx = useCounterProgram()
-  const [count, setCount] = useState<number | null>(null)
-  const [status, setStatus] = useState('')
-
-  const refresh = useCallback(async () => {
-    if (!ctx) return
-    const acc = await ctx.program.account.counter.fetchNullable(ctx.counterPda)
-    setCount(acc ? acc.count.toNumber() : null)
-  }, [ctx])
-
-  useEffect(() => { refresh().catch(console.error) }, [refresh])
-
-  const initialize = async () => {
-    if (!ctx) return
-    setStatus('Sending…')
-    try {
-      const sig = await ctx.program.methods.initialize().rpc()
-      setStatus(`Created: ${sig.slice(0, 12)}…`)
-      await refresh()
-    } catch (e) {
-      setStatus(String(e))
-    }
-  }
-
-  // TODO (you): add an `increment` handler here once the on-chain
-  // instruction exists. Pattern: ctx.program.methods.increment().rpc()
-
   return (
     <>
+      <Splash />
       <header className="nav">
         <a className="brand" href="#top">
-          <img src={logo} alt="Omukwano logo" />
-          <span>Omukwano</span>
+          <img src={logo} alt="Pamoja logo" />
+          <span>Pamoja</span>
         </a>
         <nav className="nav-links">
           <a href="#how">How it works</a>
-          <a href="#why">Why Omukwano</a>
+          <a href="#why">Why Pamoja</a>
           <a href="#dashboard">Dashboard</a>
           <a href="#try">Try on devnet</a>
         </nav>
@@ -91,7 +65,7 @@ function App() {
         <ChainMarquee title="Built on Solana · connects to" />
 
         <section id="why" className="section">
-          <h2>Why Omukwano</h2>
+          <h2>Why Pamoja</h2>
           <p className="sub">Designed for how people in Uganda actually pay.</p>
           <div className="grid grid-4">
             {FEATURES.map((f) => (
@@ -111,24 +85,13 @@ function App() {
 
         <section id="try" className="section">
           <h2>Try it on devnet</h2>
-          <p className="sub">Connect a wallet to create your first on-chain account. No real money involved.</p>
-          <div className="card demo">
-            {ctx ? (
-              <>
-                <p className="count">Counter: <strong>{count === null ? 'not created yet' : count}</strong></p>
-                {count === null && <button className="btn btn-primary" onClick={initialize}>Create counter</button>}
-                {/* TODO (you): add an "Increment" button when count !== null */}
-                <p className="status">{status}</p>
-              </>
-            ) : (
-              <p>Connect your wallet (top right) to get started.</p>
-            )}
-          </div>
+          <p className="sub">Book a service, lock a deposit, and release it with a code — all on Solana devnet. No real money involved.</p>
+          <JobFlow />
         </section>
       </main>
 
       <footer className="footer">
-        <div className="brand"><img src={logo} alt="" /><span>Omukwano · Services &amp; Suppliers</span></div>
+        <div className="brand"><img src={logo} alt="" /><span>Pamoja · Services &amp; Suppliers</span></div>
         <p>Built on Solana · Encode Club Solana Hackathon 2026</p>
       </footer>
     </>
